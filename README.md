@@ -15,7 +15,20 @@ Keyword search misses relevant papers that use different wording. This project r
 2. **Embed** title + abstract with `all-MiniLM-L6-v2` (sentence-transformers), giving 384-dimensional normalized vectors (`src/build_index.py`)
 3. **Search**: embed the user's question, then rank papers by cosine similarity (a dot product on normalized vectors)
 4. **App**: a Streamlit interface shows the top results with arXiv links (`app.py`)
+## Architecture
 
+```mermaid
+flowchart LR
+    A["arXiv dataset<br/>3M+ records, 5.4 GB"] --> B["filter_data.py<br/>cs.AI / cs.CL / cs.LG, 2022+"]
+    B --> C["30,000 papers<br/>CSV"]
+    C --> D["Embeddings<br/>all-MiniLM-L6-v2"]
+    D --> E[("embeddings.npy<br/>30,000 x 384")]
+    F["User question"] --> G["Embed question"]
+    G --> H["Cosine similarity<br/>against all papers"]
+    E --> H
+    H --> I["Top-K papers<br/>with arXiv links"]
+    I --> J["Streamlit app"]
+```
 ## Tech stack
 Python, pandas, NumPy, sentence-transformers, Streamlit
 
